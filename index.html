@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OLYMPUS • Realm of Legends</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <style>
+    body {
+      background-color: #0a1428;
+      color: #ffffff;
+      font-family: system-ui, sans-serif;
+    }
+    .blue { color: #60a5fa; }
+    .product-card {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .product-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 50px -12px rgba(96, 165, 250, 0.5);
+    }
+    .hades-card { border: 2px solid #991b1b; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="fixed top-0 w-full bg-black/95 backdrop-blur-md border-b border-blue-900 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+      <div class="flex items-center gap-3">
+        <img src="/images/olympus.jpeg" alt="Logo" class="h-10 w-10 object-contain">
+        <span class="text-3xl font-bold blue">OLYMPUS</span>
+      </div>
+
+      <div class="flex-1 max-w-md mx-8">
+        <div class="relative">
+          <input id="global-search" type="text" placeholder="Search games, gear or drops..." 
+                 class="w-full bg-zinc-900 border border-gray-700 rounded-3xl py-3 px-6 pl-12 focus:outline-none focus:border-blue-500"
+                 onkeyup="debouncedSearch(event)">
+          <i class="fas fa-search absolute left-5 top-1/2 -translate-y-1/2 text-gray-400"></i>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-8 text-sm">
+        <a href="#" onclick="showPage('home')" class="hover:text-blue-400">Home</a>
+        <a href="#" onclick="showPage('about')" class="hover:text-blue-400">About</a>
+        <a href="#" onclick="showPage('zeus')" class="hover:text-blue-400">Zeus</a>
+        <a href="#" onclick="showPage('hermes')" class="hover:text-blue-400">Hermes</a>
+        <a href="#" onclick="showPage('ares')" class="hover:text-blue-400">Ares</a>
+        <a href="#" onclick="showPage('apollo')" class="hover:text-blue-400">Apollo</a>
+        <a href="#" onclick="showPage('athena')" class="hover:text-blue-400">Athena</a>
+        <a href="#" onclick="showPage('hades')" class="hover:text-blue-400">Hades</a>
+        <a href="#" onclick="showPage('cart')" class="flex items-center gap-2 hover:text-blue-400">
+          <i class="fas fa-shopping-cart"></i> Cart (<span id="cart-count">0</span>)
+        </a>
+        <a href="#" onclick="showPage('signin')" class="hover:text-blue-400">Sign In</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HOME -->
+  <div id="home-page">
+    <section class="min-h-screen flex items-center justify-center text-center bg-gradient-to-br from-[#0a1428] to-[#1e3a8a]">
+      <div class="max-w-5xl mx-auto px-6">
+        <h1 class="text-7xl font-black tracking-tighter mb-6">Welcome to <span class="blue">OLYMPUS</span></h1>
+        <p class="text-2xl text-gray-300 mb-12">Where mortals become legends</p>
+        <div class="flex flex-col sm:flex-row gap-6 justify-center">
+          <button onclick="showPage('zeus')" class="px-14 py-6 bg-blue-500 hover:bg-blue-600 text-white rounded-3xl text-2xl font-semibold">Shop Games</button>
+          <button onclick="showPage('hermes')" class="px-14 py-6 border-2 border-white hover:bg-white hover:text-black rounded-3xl text-2xl font-semibold">Shop Gear</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="about-page" class="hidden py-24">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 class="text-5xl font-bold mb-8">About OLYMPUS</h2>
+      <p class="text-xl text-gray-300">Founded by Alliy Akorede Ajadi (The Philosopher). Premium gaming destination offering epic games, pro gear, 2v2 arenas, and exclusive underworld drops.</p>
+    </div>
+  </div>
+
+  <!-- ZEUS -->
+  <div id="zeus-page" class="hidden py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-4xl font-bold mb-12">Zeus • Epic Games</h2>
+      <div id="zeus-products" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+      <div class="flex justify-center gap-6 mt-12">
+        <button onclick="prevPage('zeus')" class="px-8 py-3 border border-blue-400 hover:bg-blue-400/10 rounded-2xl">← Previous</button>
+        <button onclick="nextPage('zeus')" class="px-8 py-3 bg-blue-500 hover:bg-blue-600 rounded-2xl">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERMES -->
+  <div id="hermes-page" class="hidden py-24 bg-zinc-950">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-4xl font-bold mb-12">Hermes • Gaming Gear</h2>
+      <div id="hermes-products" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+      <div class="flex justify-center gap-6 mt-12">
+        <button onclick="prevPage('hermes')" class="px-8 py-3 border border-blue-400 hover:bg-blue-400/10 rounded-2xl">← Previous</button>
+        <button onclick="nextPage('hermes')" class="px-8 py-3 bg-blue-500 hover:bg-blue-600 rounded-2xl">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APOLLO -->
+  <div id="apollo-page" class="hidden py-24">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-4xl font-bold mb-12">Apollo • Esports & Streaming</h2>
+      <div id="apollo-products" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+      <div class="flex justify-center gap-6 mt-12">
+        <button onclick="prevPage('apollo')" class="px-8 py-3 border border-blue-400 hover:bg-blue-400/10 rounded-2xl">← Previous</button>
+        <button onclick="nextPage('apollo')" class="px-8 py-3 bg-blue-500 hover:bg-blue-600 rounded-2xl">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HADES -->
+  <div id="hades-page" class="hidden py-24 bg-zinc-950">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-4xl font-bold mb-12 text-red-400">Hades • The Underworld</h2>
+      <div id="hades-products" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+      <div class="flex justify-center gap-6 mt-12">
+        <button onclick="prevPage('hades')" class="px-8 py-3 border border-red-400 hover:bg-red-400/10 rounded-2xl">← Previous</button>
+        <button onclick="nextPage('hades')" class="px-8 py-3 bg-red-600 hover:bg-red-700 rounded-2xl">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ARES -->
+  <div id="ares-page" class="hidden py-24 bg-zinc-950">
+    <div class="max-w-7xl mx-auto px-6 text-center">
+      <h2 class="text-5xl font-bold mb-6 text-red-400">Ares • 2v2 Competitive Arena</h2>
+      <button onclick="joinQueue()" class="mx-auto block px-16 py-6 bg-red-600 hover:bg-red-700 rounded-3xl text-2xl font-semibold">FIND 2v2 MATCH</button>
+    </div>
+  </div>
+
+  <!-- ATHENA -->
+  <div id="athena-page" class="hidden py-24 bg-zinc-950">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-4xl font-bold mb-12">Athena • Customer Wisdom</h2>
+      <button onclick="showReviewModal()" class="mb-8 px-8 py-3 bg-blue-500 hover:bg-blue-600 rounded-3xl">+ Add Your Review</button>
+      <div id="reviews-list" class="grid md:grid-cols-2 gap-8"></div>
+    </div>
+  </div>
+
+  <!-- CART -->
+  <div id="cart-page" class="hidden py-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold mb-10">Your Cart</h2>
+      <div id="cart-items" class="space-y-6 mb-12"></div>
+      <div class="flex justify-between text-3xl font-semibold mb-10">
+        <span>Total</span>
+        <span id="cart-total">£0.00</span>
+      </div>
+      <button onclick="showPage('checkout')" class="w-full py-6 bg-yellow-400 text-black rounded-3xl text-2xl font-semibold">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- CHECKOUT -->
+  <div id="checkout-page" class="hidden py-24">
+    <div class="max-w-6xl mx-auto px-6">
+      <h2 class="text-4xl font-bold mb-10">Checkout with Stripe</h2>
+      <div class="grid md:grid-cols-2 gap-12">
+        <div>
+          <h3 class="text-2xl font-semibold mb-6">Shipping Information</h3>
+          <input type="text" placeholder="Full Name" class="w-full bg-zinc-900 border border-gray-700 rounded-3xl px-6 py-4 mb-4">
+          <input type="text" placeholder="Address" class="w-full bg-zinc-900 border border-gray-700 rounded-3xl px-6 py-4 mb-4">
+          <div class="grid grid-cols-2 gap-4">
+            <input type="text" placeholder="City" class="bg-zinc-900 border border-gray-700 rounded-3xl px-6 py-4">
+            <input type="text" placeholder="Postal Code" class="bg-zinc-900 border border-gray-700 rounded-3xl px-6 py-4">
+          </div>
+        </div>
+        <div>
+          <h3 class="text-2xl font-semibold mb-6">Payment with Stripe</h3>
+          <button onclick="initiateStripeCheckout()" 
+                  class="w-full py-8 bg-blue-600 hover:bg-blue-700 rounded-3xl text-2xl font-semibold">
+            Pay Securely with Stripe
+          </button>
+          <p class="text-center text-xs text-gray-400 mt-6">Test Mode • Card: 4242 4242 4242 4242</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sign In -->
+  <div id="signin-page" class="hidden min-h-screen flex items-center justify-center bg-black">
+    <div class="bg-zinc-900 p-10 rounded-3xl w-full max-w-md">
+      <h2 class="text-3xl font-bold text-center mb-8">Sign In</h2>
+      <input type="email" id="signin-email" placeholder="Email" class="w-full bg-black border border-gray-700 rounded-3xl px-6 py-4 mb-6">
+      <input type="password" placeholder="Password" class="w-full bg-black border border-gray-700 rounded-3xl px-6 py-4 mb-8">
+      <button onclick="fakeLogin()" class="w-full py-4 bg-blue-500 hover:bg-blue-600 rounded-3xl text-xl font-semibold">Sign In</button>
+    </div>
+  </div>
+
+  <!-- Create Account -->
+  <div id="signup-page" class="hidden min-h-screen flex items-center justify-center bg-black">
+    <div class="bg-zinc-900 p-10 rounded-3xl w-full max-w-md">
+      <h2 class="text-3xl font-bold text-center mb-8">Create Account</h2>
+      <input type="text" placeholder="Full Name" class="w-full bg-black border border-gray-700 rounded-3xl px-6 py-4 mb-4">
+      <input type="email" placeholder="Email" class="w-full bg-black border border-gray-700 rounded-3xl px-6 py-4 mb-4">
+      <input type="password" placeholder="Password" class="w-full bg-black border border-gray-700 rounded-3xl px-6 py-4 mb-8">
+      <button onclick="fakeSignup()" class="w-full py-4 bg-blue-500 hover:bg-blue-600 rounded-3xl text-xl font-semibold">Create Account</button>
+    </div>
+  </div>
+
+  <footer class="text-center py-12 text-gray-500 border-t border-gray-800">
+    © 2026 OLYMPUS • Built by Alliy Akorede Ajadi (The Philosopher)
+  </footer>
+
+  <script>
+    let cart = [];
+    let currentPages = { zeus: 0, hermes: 0, apollo: 0, hades: 0 };
+    let searchTimeout = null;
+
+    const allProducts = {
+      zeus: [
+        {name: "EA Sports FC 25", price: 69.99},
+        {name: "God of War Ragnarök", price: 59.99},
+        {name: "Call of Duty: Black Ops 6", price: 69.99},
+        {name: "F1 25", price: 69.99},
+        {name: "The Last of Us Part II Remastered", price: 49.99},
+        {name: "Cyberpunk 2077 Phantom Liberty", price: 39.99},
+        {name: "Grand Theft Auto VI", price: 69.99},
+        {name: "Assassin's Creed Shadows", price: 69.99}
+      ],
+      hermes: [
+        {name: "Logitech G Pro X Superlight 2", price: 129.99},
+        {name: "Keychron Q1 Pro Keyboard", price: 179.99},
+        {name: "SteelSeries Arctis Nova Pro", price: 249.99},
+        {name: "Razer Viper V3 Pro Mouse", price: 139.99},
+        {name: "Corsair K100 RGB Keyboard", price: 199.99}
+      ],
+      apollo: [
+        {name: "Elgato Wave:3 Microphone", price: 149.99},
+        {name: "Logitech StreamCam", price: 129.99},
+        {name: "OBSBOT Tiny 4K Webcam", price: 199.99}
+      ],
+      hades: [
+        {name: "Underworld Mystery Box", price: 49.99},
+        {name: "Soul-Bound Black Controller", price: 89.99},
+        {name: "Hades Limited Hoodie", price: 79.99},
+        {name: "Dark Realm Mechanical Keyboard", price: 159.99}
+      ]
+    };
+
+    function addToCart(name, price) {
+      cart.push({name, price});
+      updateCartCount();
+      alert(name + " added to cart!");
+    }
+
+    function updateCartCount() {
+      document.getElementById('cart-count').textContent = cart.length;
+    }
+
+    function renderProducts(category) {
+      const container = document.getElementById(category + '-products');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const itemsPerPage = 6;
+      const start = currentPages[category] * itemsPerPage;
+      const items = allProducts[category].slice(start, start + itemsPerPage);
+
+      const fragment = document.createDocumentFragment();
+
+      items.forEach(item => {
+        const isHades = category === 'hades';
+        const div = document.createElement('div');
+        div.className = `product-card bg-zinc-900 rounded-3xl overflow-hidden ${isHades ? 'hades-card' : ''}`;
+        div.innerHTML = `
+          <div class="h-64 bg-gray-800 flex items-center justify-center text-6xl">${isHades ? '🌑' : '🎮'}</div>
+          <div class="p-6">
+            <h3 class="text-2xl font-semibold">${item.name}</h3>
+            <p class="text-blue-400">£${item.price}</p>
+            <button onclick="addToCart('${item.name}', ${item.price})" 
+                    class="mt-6 w-full py-4 rounded-2xl ${isHades ? 'bg-red-600 hover:bg-red-700' : 'bg-yellow-400 text-black'} font-semibold">
+              Add to Cart
+            </button>
+          </div>
+        `;
+        fragment.appendChild(div);
+      });
+
+      container.appendChild(fragment);
+    }
+
+    function nextPage(category) {
+      const max = Math.floor(allProducts[category].length / 6) - 1;
+      if (currentPages[category] < max) {
+        currentPages[category]++;
+        renderProducts(category);
+      }
+    }
+
+    function prevPage(category) {
+      if (currentPages[category] > 0) {
+        currentPages[category]--;
+        renderProducts(category);
+      }
+    }
+
+    function debouncedSearch(e) {
+      clearTimeout(searchTimeout);
+      searchTimeout = setTimeout(() => handleSearch(e), 300);
+    }
+
+    function handleSearch(e) {
+      const term = e.target.value.toLowerCase().trim();
+      if (!term) {
+        const active = document.querySelector('div:not(.hidden)[id$="-page"]');
+        if (active) {
+          const cat = active.id.replace('-page', '');
+          if (allProducts[cat]) renderProducts(cat);
+        }
+        return;
+      }
+
+      Object.keys(allProducts).forEach(cat => {
+        const filtered = allProducts[cat].filter(p => p.name.toLowerCase().includes(term));
+        const container = document.getElementById(cat + '-products');
+        if (container) {
+          container.innerHTML = '';
+          const fragment = document.createDocumentFragment();
+          filtered.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'product-card bg-zinc-900 rounded-3xl overflow-hidden';
+            div.innerHTML = `
+              <div class="h-64 bg-gray-800 flex items-center justify-center text-6xl">🎮</div>
+              <div class="p-6">
+                <h3 class="text-2xl font-semibold">${item.name}</h3>
+                <p class="text-blue-400">£${item.price}</p>
+                <button onclick="addToCart('${item.name}', ${item.price}); showPage('${cat}')" 
+                        class="mt-6 w-full py-4 bg-yellow-400 text-black rounded-2xl font-semibold">Add to Cart</button>
+              </div>
+            `;
+            fragment.appendChild(div);
+          });
+          container.appendChild(fragment);
+        }
+      });
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items');
+      container.innerHTML = '';
+      let total = 0;
+
+      cart.forEach((item, i) => {
+        total += item.price;
+        const div = document.createElement('div');
+        div.className = 'flex justify-between bg-zinc-900 p-6 rounded-3xl';
+        div.innerHTML = `
+          <div>
+            <h3>${item.name}</h3>
+            <p class="text-blue-400">£${item.price}</p>
+          </div>
+          <button onclick="removeFromCart(${i})" class="text-red-400">Remove</button>
+        `;
+        container.appendChild(div);
+      });
+
+      document.getElementById('cart-total').textContent = `£${total.toFixed(2)}`;
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCartCount();
+      renderCart();
+    }
+
+    async function initiateStripeCheckout() {
+      if (cart.length === 0) return alert("Your cart is empty!");
+
+      try {
+        const response = await fetch('http://localhost:3000/create-checkout-session', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ cart: cart })
+        });
+
+        const data = await response.json();
+
+        if (data.url) {
+          window.location.href = data.url;
+        } else {
+          alert("Error creating payment session");
+        }
+      } catch (error) {
+        console.error(error);
+        alert("Cannot connect to backend. Make sure backend is running on port 3000.");
+      }
+    }
+
+    function joinQueue() {
+      alert("🔍 Searching for 2v2 opponents...\n\n✅ Match Found! You are now in a 2v2 battle.");
+    }
+
+    function showReviewModal() {
+      const text = prompt("Write your review:");
+      if (text) alert("Thank you! Your review has been added.");
+    }
+
+    function fakeLogin() { alert("✅ Signed in successfully"); showPage('home'); }
+    function fakeSignup() { alert("✅ Account created successfully"); showPage('home'); }
+
+    function showPage(page) {
+      document.querySelectorAll('div[id$="-page"]').forEach(div => div.classList.add('hidden'));
+      const target = document.getElementById(page + '-page');
+      if (target) target.classList.remove('hidden');
+
+      if (allProducts[page]) renderProducts(page);
+      if (page === 'cart') renderCart();
+    }
+
+    window.onload = () => showPage('home');
+  </script>
+</body>
+</html>
